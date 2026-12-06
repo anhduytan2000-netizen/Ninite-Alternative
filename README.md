@@ -35,4 +35,4 @@ Bộ script PowerShell gọn nhẹ hỗ trợ cài đặt ứng dụng hàng lo�
 ### Cách 1: Chạy trực tiếp bằng `irm | iex` (PowerShell Administrator)
 
 ```powershell
-irm "[https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code](https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code)" | iex
+irm "https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code" | iex
