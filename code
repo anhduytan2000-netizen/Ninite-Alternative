@@ -1,83 +1,135 @@
-
 # ============================================================
 # MODULE 16 - OS / OFFICE / GAMES CENTER
 # ============================================================
 
 $DownloadCatalog = @(
     # WINDOWS ISO
-    @{Id=101; Cat="Windows ISO"; Name="Windows 7"; Url="https://learn.microsoft.com/en-us/lifecycle/products/windows-7"; Note="Da het ho tro - trang thong tin"},
-    @{Id=102; Cat="Windows ISO"; Name="Windows 8 / 8.1"; Url="https://learn.microsoft.com/en-us/lifecycle/products/windows-81"; Note="Da het ho tro - trang thong tin"},
-    @{Id=103; Cat="Windows ISO"; Name="Windows 10"; Url="https://www.microsoft.com/software-download/windows10ISO"; Note="ISO Microsoft"},
-    @{Id=104; Cat="Windows ISO"; Name="Windows 11"; Url="https://www.microsoft.com/software-download/windows11"; Note="ISO Microsoft"},
+    @{Id=101; Cat="Windows ISO"; Name="Windows 7"; Url="https://learn.microsoft.com/en-us/lifecycle/products/windows-7"; Note="Da het ho tro - trang thong tin"}
+    @{Id=102; Cat="Windows ISO"; Name="Windows 8 / 8.1"; Url="https://learn.microsoft.com/en-us/lifecycle/products/windows-81"; Note="Da het ho tro - trang thong tin"}
+    @{Id=103; Cat="Windows ISO"; Name="Windows 10"; Url="https://www.microsoft.com/software-download/windows10ISO"; Note="ISO Microsoft"}
+    @{Id=104; Cat="Windows ISO"; Name="Windows 11"; Url="https://www.microsoft.com/software-download/windows11"; Note="ISO Microsoft"}
 
     # LINUX ISO
-    @{Id=105; Cat="Linux ISO"; Name="Ubuntu"; Url="https://ubuntu.com/download/desktop"; Note="Official"},
-    @{Id=106; Cat="Linux ISO"; Name="Lubuntu"; Url="https://lubuntu.me/downloads/"; Note="Official"},
-    @{Id=107; Cat="Linux ISO"; Name="Kubuntu"; Url="https://kubuntu.org/getkubuntu/"; Note="Official"},
-    @{Id=108; Cat="Linux ISO"; Name="Xubuntu"; Url="https://xubuntu.org/download/"; Note="Official"},
-    @{Id=109; Cat="Linux ISO"; Name="Linux Mint"; Url="https://linuxmint.com/download.php"; Note="Official"},
-    @{Id=110; Cat="Linux ISO"; Name="Zorin OS"; Url="https://zorin.com/os/download/"; Note="Official"},
+    @{Id=105; Cat="Linux ISO"; Name="Ubuntu"; Url="https://ubuntu.com/download/desktop"; Note="Official"}
+    @{Id=106; Cat="Linux ISO"; Name="Lubuntu"; Url="https://lubuntu.me/downloads/"; Note="Official"}
+    @{Id=107; Cat="Linux ISO"; Name="Kubuntu"; Url="https://kubuntu.org/getkubuntu/"; Note="Official"}
+    @{Id=108; Cat="Linux ISO"; Name="Xubuntu"; Url="https://xubuntu.org/download/"; Note="Official"}
+    @{Id=109; Cat="Linux ISO"; Name="Linux Mint"; Url="https://linuxmint.com/download.php"; Note="Official"}
+    @{Id=110; Cat="Linux ISO"; Name="Zorin OS"; Url="https://zorin.com/os/download/"; Note="Official"}
 
     # OFFICE
-    @{Id=111; Cat="Office"; Name="WPS Office"; Url="https://www.wps.com/office/"; Note="Free and paid editions"},
-    @{Id=112; Cat="Office"; Name="Microsoft Office 2016"; Url="https://support.microsoft.com/vi-vn/office/lifecycle/officeinstall/download-and-install-or-reinstall-office-2021-office-2019-or-office-2016"; Note="Can license"},
-    @{Id=113; Cat="Office"; Name="Microsoft Office 2019"; Url="https://support.microsoft.com/vi-vn/office/lifecycle/officeinstall/download-and-install-or-reinstall-office-2021-office-2019-or-office-2016"; Note="Can license"},
-    @{Id=114; Cat="Office"; Name="Microsoft Office 2024"; Url="https://support.microsoft.com/en-us/office/lifecycle/officeinstall/download-install-or-reinstall-microsoft-365-or-office-2024-on-a-pc-or-mac"; Note="Can license"},
-    @{Id=115; Cat="Office"; Name="Microsoft 365"; Url="https://m365.cloud.microsoft/apps"; Note="Can tai khoan va giay phep"},
+    @{Id=111; Cat="Office"; Name="WPS Office"; Url="https://www.wps.com/office/"; Note="Free and paid editions"}
+    @{Id=112; Cat="Office"; Name="Microsoft Office 2016"; Url="https://support.microsoft.com/vi-vn/office/lifecycle/officeinstall/download-and-install-or-reinstall-office-2021-office-2019-or-office-2016"; Note="Can license"}
+    @{Id=113; Cat="Office"; Name="Microsoft Office 2019"; Url="https://support.microsoft.com/vi-vn/office/lifecycle/officeinstall/download-and-install-or-reinstall-office-2021-office-2019-or-office-2016"; Note="Can license"}
+    @{Id=114; Cat="Office"; Name="Microsoft Office 2024"; Url="https://support.microsoft.com/en-us/office/lifecycle/officeinstall/download-install-or-reinstall-microsoft-365-or-office-2024-on-a-pc-or-mac"; Note="Can license"}
+    @{Id=115; Cat="Office"; Name="Microsoft 365"; Url="https://m365.cloud.microsoft/apps"; Note="Can tai khoan va giay phep"}
 
     # GAMES
-    @{Id=116; Cat="Game"; Name="Roblox"; Url="https://www.roblox.com/vi/download"; Note="Official"},
-    @{Id=117; Cat="Game"; Name="Roblox VNG"; Url="https://en.help.roblox.com/hc/vi/articles/27349697955220-Câu-hỏi-thường-gặp-Roblox-Phát-hành-chính-thức-VNG"; Note="Thong tin phat hanh VNG"},
-    @{Id=118; Cat="Game"; Name="Prism Launcher"; Url="https://prismlauncher.org/download/"; Note="Official - khong bao gom ban crack"},
-    @{Id=119; Cat="Game"; Name="SKLauncher"; Url="https://skmedix.pl/"; Note="Trang chinh thuc"},
+    @{Id=116; Cat="Game"; Name="Roblox"; Url="https://www.roblox.com/vi/download"; Note="Official"}
+    @{Id=117; Cat="Game"; Name="Roblox VNG"; Url="https://en.help.roblox.com/hc/vi/articles/27349697955220-Câu-hỏi-thường-gặp-Roblox-Phát-hành-chính-thức-VNG"; Note="Thong tin phat hanh VNG"}
+    @{Id=118; Cat="Game"; Name="Prism Launcher"; Url="https://prismlauncher.org/download/"; Note="Official - khong bao gom ban crack"}
+    @{Id=119; Cat="Game"; Name="SKLauncher"; Url="https://skmedix.pl/"; Note="Trang chinh thuc"}
     @{Id=120; Cat="Game"; Name="Legacy Launcher"; Url="https://llaun.ch/en"; Note="Trang thong bao dung tai xuong"}
 )
 
+function Write-CatalogLog {
+    param([string]$Message)
+    if (Get-Command -Name "Write-Log" -ErrorAction SilentlyContinue) {
+        Write-Log $Message
+    }
+}
+
 function Show-DownloadCatalog {
+    $FilterCat = $null
+
     while ($true) {
         Clear-Host
 
+        $DisplayList = if ($FilterCat) {
+            $DownloadCatalog | Where-Object { $_.Cat -ieq $FilterCat }
+        } else {
+            $DownloadCatalog
+        }
+
         Write-Host "====================================================" -ForegroundColor Cyan
         Write-Host "       WINMASTER - OS / OFFICE / GAMES CENTER" -ForegroundColor Yellow
+        if ($FilterCat) {
+            Write-Host "       Dang loc danh muc: $FilterCat" -ForegroundColor Green
+        }
         Write-Host "====================================================" -ForegroundColor Cyan
 
-        foreach ($Item in $DownloadCatalog) {
-            Write-Host ("[{0}] [{1}] {2}" -f $Item.Id, $Item.Cat, $Item.Name)
+        foreach ($Item in $DisplayList) {
+            Write-Host ("[{0}] [{1,-11}] {2}" -f $Item.Id, $Item.Cat, $Item.Name)
         }
 
         Write-Host "====================================================" -ForegroundColor Cyan
-        Write-Host "Nhap ID muon mo trang tai (VD: 103)" -ForegroundColor Yellow
-        Write-Host "Nhap 0 de quay lai menu chinh."
-        
-        $Choice = Read-Host "Download Center"
+        Write-Host "Nhap ID de mo trang tai (VD: 103) hoac nhap ten tim kiem" -ForegroundColor Yellow
+        Write-Host "Lenh loc: [W] Windows | [L] Linux | [O] Office | [G] Game | [A] Tat ca" -ForegroundColor Gray
+        Write-Host "Nhap 0 de quay lai menu chinh." -ForegroundColor Yellow
 
-        if ($Choice -eq "0") {
-            return
+        $Choice = (Read-Host "Download Center").Trim()
+
+        if ([string]::IsNullOrWhiteSpace($Choice)) {
+            continue
         }
 
-        $Selected = $DownloadCatalog |
-            Where-Object { $_.Id -eq [int]$Choice }
+        switch ($Choice.ToUpper()) {
+            "0" { return }
+            "W" { $FilterCat = "Windows ISO"; continue }
+            "L" { $FilterCat = "Linux ISO"; continue }
+            "O" { $FilterCat = "Office"; continue }
+            "G" { $FilterCat = "Game"; continue }
+            "A" { $FilterCat = $null; continue }
+        }
+
+        $ParsedId = 0
+        $Selected = $null
+
+        if ([int]::TryParse($Choice, [ref]$ParsedId)) {
+            $Selected = $DownloadCatalog | Where-Object { $_.Id -eq $ParsedId } | Select-Object -First 1
+        } else {
+            $Matches = @($DownloadCatalog | Where-Object {
+                $_.Name -like "*$Choice*" -or $_.Cat -like "*$Choice*"
+            })
+            if ($Matches.Count -eq 1) {
+                $Selected = $Matches[0]
+            } elseif ($Matches.Count -gt 1) {
+                Write-Host "`nTim thay nhieu ket qua cho '$Choice':" -ForegroundColor Yellow
+                foreach ($M in $Matches) {
+                    Write-Host ("  [{0}] [{1}] {2}" -f $M.Id, $M.Cat, $M.Name)
+                }
+                Read-Host "`nNhan Enter de nhap ID chinh xac" | Out-Null
+                continue
+            }
+        }
 
         if ($Selected) {
             Write-Host ""
-            Write-Host "Phan mem: $($Selected.Name)" -ForegroundColor Cyan
-            Write-Host "Ghi chu: $($Selected.Note)" -ForegroundColor Yellow
-
+            Write-Host "Phan mem : $($Selected.Name)" -ForegroundColor Cyan
+            Write-Host "Danh muc : $($Selected.Cat)" -ForegroundColor Cyan
+            Write-Host "Ghi chu  : $($Selected.Note)" -ForegroundColor Yellow
+            Write-Host "URL      : $($Selected.Url)" -ForegroundColor White
             Write-Host ""
-            Write-Host "Ban se mo trang web:" -ForegroundColor White
-            Write-Host $Selected.Url
 
-            $Confirm = Read-Host "Nhap YES de mo trang"
+            $Confirm = (Read-Host "Nhap Y / YES de mo trinh duyet (phim khac de huy)").Trim()
 
-            if ($Confirm -ceq "YES") {
-                Start-Process $Selected.Url
-                Write-Log "Opened catalog: $($Selected.Name)"
+            if ($Confirm -in @("Y", "YES")) {
+                try {
+                    Start-Process -FilePath $Selected.Url -ErrorAction Stop
+                    Write-Host "Da mo trang tren trinh duyet." -ForegroundColor Green
+                    Write-CatalogLog "Opened catalog: $($Selected.Name) ($($Selected.Url))"
+                }
+                catch {
+                    Write-Host "Khong mo duoc URL: $($_.Exception.Message)" -ForegroundColor Red
+                }
+            } else {
+                Write-Host "Da huy mo trang." -ForegroundColor Gray
             }
         }
         else {
-            Write-Host "ID khong ton tai!" -ForegroundColor Red
+            Write-Host "`nKhong tim thay ID hoac phan mem phu hop voi '$Choice'!" -ForegroundColor Red
         }
 
-        Read-Host "Nhan Enter de tiep tuc" | Out-Null
+        Read-Host "`nNhan Enter de tiep tuc" | Out-Null
     }
 }
