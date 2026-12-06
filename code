@@ -1,0 +1,177 @@
+# WinMaster App Installer 2.0 - Ninite Alternative (50+ Apps)
+# Hỗ trợ cài đặt tự động im lặng qua Winget, Chocolatey và Link trực tiếp
+
+$ErrorActionPreference = "SilentlyContinue"
+$Host.UI.RawUI.WindowTitle = "WinMaster App Installer 2.0 - 50+ Apps"
+
+# Kiểm tra quyền Administrator
+$IsAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $IsAdmin) {
+    Write-Host "[!] Vui long chay PowerShell voi quyen Administrator de cai dat phan mem!" -ForegroundColor Red
+    Pause
+    exit
+}
+
+# Hàm cài đặt qua Winget (ưu tiên)
+function Install-WingetApp($Name, $Id) {
+    Write-Host "`n[+] Dang cai dat $Name qua Winget..." -ForegroundColor Cyan
+    winget install --id $Id -e --silent --accept-package-agreements --accept-source-agreements
+}
+
+# Hàm cài đặt Chocolatey nếu chưa có
+function Ensure-Chocolatey {
+    if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
+        Write-Host "[*] Dang cai dat Chocolatey Package Manager..." -ForegroundColor Yellow
+        Set-ExecutionPolicy Bypass -Scope Process -Force
+        [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+        Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org'))
+    }
+}
+
+# Hàm tải và cài trực tiếp file .exe (dùng cho app Việt Nam ít có trên Winget)
+function Install-DirectExe($Name, $Url, $SilentArgs) {
+    Write-Host "`n[+] Dang tai va cai dat $Name..." -ForegroundColor Cyan
+    $outFile = "$env:TEMP\$($Name -replace '\s+','').exe"
+    Invoke-WebRequest -Uri $Url -OutFile $outFile -UseBasicParsing
+    if (Test-Path $outFile) {
+        Start-Process -FilePath $outFile -ArgumentList $SilentArgs -Wait
+        Remove-Item $outFile -Force
+        Write-Host "[OK] Hoan tat cai dat $Name!" -ForegroundColor Green
+    } else {
+        Write-Host "[Loi] Khong the tai $Name." -ForegroundColor Red
+    }
+}
+
+# Danh sách 52 ứng dụng phân loại
+$Apps = @(
+    # --- 1. TRINH DUYET (BROWSERS) ---
+    @{Id=1;  Cat="Trinh duyet"; Name="Google Chrome";       Type="winget"; Pkg="Google.Chrome"},
+    @{Id=2;  Cat="Trinh duyet"; Name="Chromium";            Type="winget"; Pkg="Hibbiki.Chromium"},
+    @{Id=3;  Cat="Trinh duyet"; Name="Zen Browser";         Type="winget"; Pkg="Zen-Team.Zen-Browser"},
+    @{Id=4;  Cat="Trinh duyet"; Name="Coc Coc";             Type="winget"; Pkg="CocCoc.CocCoc"},
+    @{Id=5;  Cat="Trinh duyet"; Name="Brave Browser";       Type="winget"; Pkg="Brave.Brave"},
+    @{Id=6;  Cat="Trinh duyet"; Name="Mozilla Firefox";     Type="winget"; Pkg="Mozilla.Firefox"},
+    @{Id=7;  Cat="Trinh duyet"; Name="Vivaldi";             Type="winget"; Pkg="Vivaldi.Vivaldi"},
+    @{Id=8;  Cat="Trinh duyet"; Name="Supermium";           Type="winget"; Pkg="win32ss.supermium"},
+
+    # --- 2. BO GO TIENG VIET (VIETNAMESE IME) ---
+    @{Id=9;  Cat="Bo go TV";    Name="EVKey";               Type="choco";  Pkg="evkey"},
+    @{Id=10; Cat="Bo go TV";    Name="UniKey";              Type="winget"; Pkg="UniKey.UniKey"},
+    @{Id=11; Cat="Bo go TV";    Name="OpenKey";             Type="direct"; Url="https://github.com"; Args=""},
+    @{Id=12; Cat="Bo go TV";    Name="GoTiengViet";         Type="direct"; Url="https://trankynam.com"; Args="/S"},
+    @{Id=13; Cat="Bo go TV";    Name="VietKey (Ban cu)";    Type="choco";  Pkg="unikey"},
+
+    # --- 3. NHAN TIN & MANG XA HOI (CHAT & SOCIAL) ---
+    @{Id=14; Cat="Nhan tin";    Name="Zalo PC";             Type="winget"; Pkg="VNG.Zalo"},
+    @{Id=15; Cat="Nhan tin";    Name="Messenger (FMess)";   Type="winget"; Pkg="9WZDNCRF0083"},
+    @{Id=16; Cat="Nhan tin";    Name="Telegram Desktop";    Type="winget"; Pkg="Telegram.TelegramDesktop"},
+    @{Id=17; Cat="Nhan tin";    Name="Discord";             Type="winget"; Pkg="Discord.Discord"},
+    @{Id=18; Cat="Nhan tin";    Name="WhatsApp";            Type="winget"; Pkg="9NKSQGP7F2NH"},
+    @{Id=19; Cat="Nhan tin";    Name="Zoom";                Type="winget"; Pkg="Zoom.Zoom"},
+
+    # --- 4. GIA LAP ANDROID (EMULATORS) ---
+    @{Id=20; Cat="Gia lap";     Name="BlueStacks 5";        Type="winget"; Pkg="BlueStack.BlueStacks"},
+    @{Id=21; Cat="Gia lap";     Name="LDPlayer 9";          Type="direct"; Url="https://ldcdn.ldmnq.com/download/LDPlayer9.exe"; Args="/S"},
+    @{Id=22; Cat="Gia lap";     Name="NoxPlayer";           Type="direct"; Url="https://bignox.com"; Args="/S"},
+    @{Id=23; Cat="Gia lap";     Name="MEmu Play";           Type="direct"; Url="https://memuplay.com"; Args="/S"},
+
+    # --- 5. TRINH QUAN LY GOI (PACKAGE MANAGERS) ---
+    @{Id=24; Cat="Cong cu cai"; Name="Chocolatey";          Type="choco_only"; Pkg=""},
+    @{Id=25; Cat="Cong cu cai"; Name="WinGet (AppInstaller)";Type="winget"; Pkg="Microsoft.AppInstaller"},
+    @{Id=26; Cat="Cong cu cai"; Name="UniGetUI (WingetUI)"; Type="winget"; Pkg="MartiCliment.UniGetUI"},
+
+    # --- 6. NEN & GIAI NEN (COMPRESSION) ---
+    @{Id=27; Cat="Giai nen";    Name="NanaZip";             Type="winget"; Pkg="M2Team.NanaZip"},
+    @{Id=28; Cat="Giai nen";    Name="7-Zip";               Type="winget"; Pkg="7zip.7zip"},
+    @{Id=29; Cat="Giai nen";    Name="WinRAR";              Type="winget"; Pkg="RARLab.WinRAR"},
+
+    # --- 7. TIEN ICH HE THONG & DON DEP (UTILITIES) ---
+    @{Id=30; Cat="Tien ich";    Name="Revo Uninstaller Free";Type="winget"; Pkg="RevoUninstaller.RevoUninstaller"},
+    @{Id=31; Cat="Tien ich";    Name="WizTree";             Type="winget"; Pkg="AntibodySoftware.WizTree"},
+    @{Id=32; Cat="Tien ich";    Name="Everything Search";   Type="winget"; Pkg="voidtools.Everything"},
+    @{Id=33; Cat="Tien ich";    Name="LocalSend";           Type="winget"; Pkg="LocalSend.LocalSend"},
+    @{Id=34; Cat="Tien ich";    Name="Free Download Manager";Type="winget"; Pkg="SoftDeluxe.FreeDownloadManager"},
+    @{Id=35; Cat="Tien ich";    Name="Windhawk";            Type="winget"; Pkg="RamenSoftware.Windhawk"},
+    @{Id=36; Cat="Tien ich";    Name="Flow Launcher";       Type="winget"; Pkg="Flow-Launcher.Flow-Launcher"},
+    @{Id=37; Cat="Tien ich";    Name="CPU-Z";               Type="winget"; Pkg="CPUID.CPU-Z"},
+    @{Id=38; Cat="Tien ich";    Name="CrystalDiskInfo";     Type="winget"; Pkg="CrystalDewWorld.CrystalDiskInfo"},
+
+    # --- 8. VAN PHONG & DO HOA (OFFICE & MEDIA) ---
+    @{Id=39; Cat="Van phong";   Name="ONLYOFFICE Desktop";  Type="winget"; Pkg="ONLYOFFICE.DesktopEditors"},
+    @{Id=40; Cat="Van phong";   Name="LibreOffice";         Type="winget"; Pkg="TheDocumentFoundation.LibreOffice"},
+    @{Id=41; Cat="Van phong";   Name="VLC Media Player";    Type="winget"; Pkg="VideoLAN.VLC"},
+    @{Id=42; Cat="Van phong";   Name="OBS Studio";          Type="winget"; Pkg="OBSProject.OBSStudio"},
+    @{Id=43; Cat="Van phong";   Name="ShareX";              Type="winget"; Pkg="ShareX.ShareX"},
+    @{Id=44; Cat="Van phong";   Name="SumatraPDF";          Type="winget"; Pkg="SumatraPDF.SumatraPDF"},
+
+    # --- 9. LAP TRINH & GAME LAUNCHER (DEV & GAMING) ---
+    @{Id=45; Cat="Lap trinh";   Name="Visual Studio Code";  Type="winget"; Pkg="Microsoft.VisualStudioCode"},
+    @{Id=46; Cat="Lap trinh";   Name="Git";                 Type="winget"; Pkg="Git.Git"},
+    @{Id=47; Cat="Lap trinh";   Name="Notepad++";           Type="winget"; Pkg="Notepad++.Notepad++"},
+    @{Id=48; Cat="Lap trinh";   Name="Windows Terminal";    Type="winget"; Pkg="Microsoft.WindowsTerminal"},
+    @{Id=49; Cat="Game";        Name="Playnite";            Type="winget"; Pkg="Playnite.Playnite"},
+    @{Id=50; Cat="Game";        Name="Modrinth App";        Type="winget"; Pkg="Modrinth.ModrinthApp"},
+    @{Id=51; Cat="Thu vien";    Name="VC++ Redistributable AIO"; Type="winget"; Pkg="Microsoft.VCRedist.2015+.x64"},
+    @{Id=52; Cat="Thu vien";    Name=".NET Desktop Runtime 8";   Type="winget"; Pkg="Microsoft.DotNet.DesktopRuntime.8"}
+)
+
+while ($true) {
+    Clear-Host
+    Write-Host "================================================================================" -ForegroundColor Cyan
+    Write-Host "         WINMASTER APP INSTALLER 2.0 - THAY THE NINITE (52 UNG DUNG)" -ForegroundColor White
+    Write-Host "================================================================================" -ForegroundColor Cyan
+    
+    # In danh sách dạng 2 cột cho dễ nhìn
+    for ($i = 0; $i -lt $Apps.Count; $i += 2) {
+        $a1 = $Apps[$i]
+        $col1 = "{0,2}. [{1,-11}] {2,-24}" -f $a1.Id, $a1.Cat, $a1.Name
+        if ($i + 1 -lt $Apps.Count) {
+            $a2 = $Apps[$i + 1]
+            $col2 = "{0,2}. [{1,-11}] {2,-24}" -f $a2.Id, $a2.Cat, $a2.Name
+            Write-Host "$col1 | $col2"
+        } else {
+            Write-Host "$col1"
+        }
+    }
+
+    Write-Host "================================================================================" -ForegroundColor Cyan
+    Write-Host "Nhap cac so thu tu muon cai, cach nhau bang dau phay (VD: 1,9,14,27,30)" -ForegroundColor Yellow
+    Write-Host "Hoac nhap '0' de thoat." -ForegroundColor Gray
+    $inputStr = Read-Host "`nLua chon cua ban"
+
+    if ($inputStr -eq "0") { break }
+
+    $selectedIds = $inputStr -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ -match "^\d+$" }
+
+    foreach ($idStr in $selectedIds) {
+        $id = [int]$idStr
+        $app = $Apps | Where-Object { $_.Id -eq $id }
+        if ($null -ne $app) {
+            switch ($app.Type) {
+                "winget"     { Install-WingetApp $app.Name $app.Pkg }
+                "choco"      { Ensure-Chocolatey; choco install $app.Pkg -y }
+                "choco_only" { Ensure-Chocolatey }
+                "direct"     { Install-DirectExe $app.Name $app.Url $app.Args }
+            }
+        }
+    }
+
+Hãy thận trọng khi sử dụng mã.
+Write-Host "`n[HOAN TAT] Da xu ly xong danh sach ung dung ban chon!" -ForegroundColor Green
+Read-Host "Nhan Enter de quay lai danh sach" | Out-Null
+}
+
+---
+
+### Cách hoạt động & Lưu ý quan trọng
+
+* **Cài hàng loạt như Ninite:** Bạn chỉ cần gõ danh sách số thứ tự ngăn cách bởi dấu phẩy (ví dụ: `1,9,14,27,30,31,32,33`) rồi nhấn **Enter**, script sẽ tự động tải và cài đặt im lặng toàn bộ ứng dụng từ đầu đến cuối mà không cần bấm *Next* thủ công.
+* **Tự động xử lý nguồn tải:**
+  * Các phần mềm có trên kho Microsoft được cài qua **Winget** (bao gồm cả **Zen Browser**, **Cốc Cốc**, **Zalo**, **NanaZip**, **LocalSend**...) [1.3.1].
+  * Nếu bạn chọn **EVKey** hoặc **Chocolatey**, script sẽ tự động cài đặt **Chocolatey** trước rồi mới kéo gói về.
+  * Các phần mềm đặc thù của Việt Nam hoặc giả lập không có gói chuẩn trên Winget (như **GoTiengViet**, **OpenKey**, **LDPlayer**, **NoxPlayer**) được thiết lập tải trực tiếp từ trang chủ chính thức.
+* **Lưu ý trên Windows 10/11 IoT LTSC:** Một số bản Windows rút gọn chưa cài sẵn **App Installer (Winget)** [1.3.3]. Nếu máy báo không nhận lệnh `winget`, bạn hãy chọn cài số **24 (Chocolatey)** trước hoặc cài bổ sung gói Winget từ GitHub.
+
+<FollowUp>
+Bạn muốn **gộp trực tiếp bộ cài 52 ứng dụng này vào chung menu của WinMaster Utility 2.0**, hay muốn **tách riêng thành một file cài đặt độc lập** trên GitHub của bạn?
+</FollowUp>
