@@ -1,5 +1,38 @@
-Dưới đây là bản nháp README đầy đủ (gồm danh sách mục hỗ trợ, lưu ý kỹ thuật/bảo mật và hướng dẫn sử dụng) cho bộ WINMASTER — Ninite Alternative & OS/Office/Games Center của bạn. Bạn có thể copy thẳng vào file README.md trên repo GitHub của mình.WINMASTER — Ninite Alternative & OS / Office / Games CenterBộ script PowerShell hỗ trợ cài đặt ứng dụng hàng loạt qua winget và mở nhanh trang tải chính thức cho hệ điều hành (ISO), bộ văn phòng và game/launcher.1. Danh sách hỗ trợ (71 mục: 51 Apps + 20 OS / Office / Games)A. Nhóm 51 ứng dụng (ID 1 – 51)NhómỨng dụng hỗ trợTrình duyệt WebGoogle Chrome, Chromium, Zen Browser, Cốc Cốc, Brave, Mozilla Firefox, Vivaldi, SupermiumBộ gõ Tiếng ViệtEVKey, UniKey, OpenKey, GoTiengViet, VietKeyNhắn tin & Mạng XHZalo PC, Messenger (FMess), Telegram Desktop, Discord, WhatsApp, ZoomGiả lập AndroidBlueStacks 5, LDPlayer 9, NoxPlayer, MEmu PlayTrình quản lý góiChocolatey, WinGet (App Installer), UniGetUI (WingetUI)Nén & Giải nénNanaZip, 7-Zip, WinRARTiện ích & Dọn dẹpRevo Uninstaller Free, WizTree, Everything Search, LocalSend, Free Download Manager (FDM), Windhawk, Flow Launcher, CPU-Z, CrystalDiskInfoVăn phòng & MediaONLYOFFICE Desktop, LibreOffice, VLC Media Player, OBS Studio, ShareX, SumatraPDFLập trình & GamingVisual Studio Code, Git, Notepad++, Windows Terminal, Playnite, Modrinth AppThư viện hệ thốngVisual C++ Redistributable AIO (2015-2022) & .NET Desktop Runtime 8B. Nhóm OS / Office / Games Center (ID 101 – 120)Windows ISO (101 – 104): Windows 7 (trang thông tin hết hỗ trợ), Windows 8 / 8.1 (trang thông tin hết hỗ trợ), Windows 10, Windows 11.Linux ISO (105 – 110): Ubuntu, Lubuntu, Kubuntu, Xubuntu, Linux Mint, Zorin OS.Office (111 – 115): WPS Office, Microsoft Office 2016, Microsoft Office 2019, Microsoft Office 2024, Microsoft 365.Game / Launcher (116 – 120): Roblox, Roblox VNG, Prism Launcher (trang chính thức), SKLauncher, Legacy Launcher (trang thông báo ngừng tải xuống).2. Hướng dẫn sử dụngCách 1: Chạy trực tiếp bằng irm | iex (PowerShell Administrator)PowerShellirm "https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code" | iex
-Cách 2: Xem trước nội dung rồi mới chạyPowerShell$script = irm "https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code"
-$script
-iex $script
-Thao tác trong menuNhập một hoặc nhiều ID cách nhau bằng dấu phẩy (ví dụ: 5,27,31,103).Các mục có hỗ trợ winget sẽ cài đặt tự động; các mục chưa có ID winget hoặc lỗi mã thoát sẽ tự mở trang tải trên trình duyệt.Nhập 0 để thoát.3. Lưu ý quan trọngBảo mật khi dùng irm | iex: Lệnh này tải mã từ internet và thực thi trực tiếp trong bộ nhớ. Chỉ chạy từ nguồn đáng tin cậy qua kết nối https và kiểm tra mã nguồn khi cập nhật repo.Dùng đúng link Raw của GitHub: irm | iex cần trỏ tới [raw.githubusercontent.com/](https://raw.githubusercontent.com/)..., không dùng link trang web /blob/... vì sẽ trả về HTML.Phụ thuộc winget: Một số bản Windows rút gọn hoặc chưa cập nhật App Installer có thể thiếu lệnh winget; khi đó script sẽ chuyển sang mở trang tải trực tiếp.Bản quyền & trạng thái phần mềm: Các gói Office thương mại hoặc một số mục ISO/launcher có ghi chú riêng về giấy phép, tình trạng hỗ trợ hoặc thông báo phát hành từ nhà cung cấp.Bảng mã ký tự (Encoding): Nếu thêm tiếng Việt có dấu vào script trên GitHub, nên lưu file theo UTF-8 with BOM hoặc giữ tiếng Việt không dấu trong chuỗi hiển thị console để tránh lỗi hiển thị trên Windows PowerShell 5.1.
+# WINMASTER — Ninite Alternative & OS / Office / Games Center
+
+Bộ script PowerShell gọn nhẹ hỗ trợ cài đặt ứng dụng hàng loạt qua `winget` và mở nhanh trang tải chính thức cho hệ điều hành (ISO), bộ văn phòng và game/launcher.
+
+---
+
+## 1. Danh sách hỗ trợ (71 mục: 51 Apps + 20 OS / Office / Games)
+
+### A. Nhóm 51 ứng dụng (ID `1` – `51`)
+
+| Nhóm | Ứng dụng hỗ trợ |
+| :--- | :--- |
+| **Trình duyệt Web** | Google Chrome, Chromium, Zen Browser, Cốc Cốc, Brave, Mozilla Firefox, Vivaldi, Supermium |
+| **Bộ gõ Tiếng Việt** | EVKey, UniKey, OpenKey, GoTiengViet, VietKey |
+| **Nhắn tin & Mạng XH** | Zalo PC, Messenger (FMess), Telegram Desktop, Discord, WhatsApp, Zoom |
+| **Giả lập Android** | BlueStacks 5, LDPlayer 9, NoxPlayer, MEmu Play |
+| **Trình quản lý gói** | Chocolatey, WinGet (App Installer), UniGetUI (WingetUI) |
+| **Nén & Giải nén** | NanaZip, 7-Zip, WinRAR |
+| **Tiện ích & Dọn dẹp** | Revo Uninstaller Free, WizTree, Everything Search, LocalSend, Free Download Manager (FDM), Windhawk, Flow Launcher, CPU-Z, CrystalDiskInfo |
+| **Văn phòng & Media** | ONLYOFFICE Desktop, LibreOffice, VLC Media Player, OBS Studio, ShareX, SumatraPDF |
+| **Lập trình & Gaming** | Visual Studio Code, Git, Notepad++, Windows Terminal, Playnite, Modrinth App |
+| **Thư viện hệ thống** | Visual C++ Redistributable AIO (2015-2022) & .NET Desktop Runtime 8 |
+
+### B. Nhóm OS / Office / Games Center (ID `101` – `120`)
+
+* **Windows ISO (`101` – `104`):** Windows 7 (trang thông tin hết hỗ trợ), Windows 8 / 8.1 (trang thông tin hết hỗ trợ), Windows 10, Windows 11.
+* **Linux ISO (`105` – `110`):** Ubuntu, Lubuntu, Kubuntu, Xubuntu, Linux Mint, Zorin OS.
+* **Office (`111` – `115`):** WPS Office, Microsoft Office 2016, Microsoft Office 2019, Microsoft Office 2024, Microsoft 365.
+* **Game / Launcher (`116` – `120`):** Roblox, Roblox VNG, Prism Launcher (trang chính thức), SKLauncher, Legacy Launcher (trang thông báo ngừng tải xuống).
+
+---
+
+## 2. Hướng dẫn sử dụng
+
+### Cách 1: Chạy trực tiếp bằng `irm | iex` (PowerShell Administrator)
+
+```powershell
+irm "[https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code](https://raw.githubusercontent.com/anhduytan2000-netizen/Ninite-Alternative/main/code)" | iex
